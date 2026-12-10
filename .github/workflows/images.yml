@@ -21,11 +21,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Both values are public: they end up in the JavaScript every
+          # visitor downloads. Real secrets never go here.
           - name: calendar-frontend
             context: AgendaFrontend
             build-args: |
-              VITE_API_URL=${{ vars.VITE_API_URL }}
-              VITE_GOOGLE_CLIENT_ID=${{ vars.VITE_GOOGLE_CLIENT_ID }}
+              VITE_API_URL=https://calendar-api.sebaslive.xyz
+              VITE_GOOGLE_CLIENT_ID=210057685866-ektli26tc1i7kv46ftc9bmc6eo2g1ggv.apps.googleusercontent.com
           - name: calendar-api
             context: AgendaApi/AgendaApi
     steps:
